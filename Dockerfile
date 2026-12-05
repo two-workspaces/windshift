@@ -23,6 +23,8 @@ ENV PORT=8080 \
     ATTACHMENT_PATH=/data/attachments \
     PLUGIN_DIR=/data/plugins \
     AI_PROMPTS_DIR=/data/prompts \
-    TMPDIR=/tmp
+    TMPDIR=/tmp \
+    XDG_DATA_HOME=/tmp/caddy-data \
+    XDG_CONFIG_HOME=/tmp/caddy-config
 EXPOSE 8080
 ENTRYPOINT ["/usr/local/bin/railway-entrypoint.sh"]

@@ -13,7 +13,6 @@
 		header_up X-Forwarded-For {http.request.header.X-Real-IP}
 		header_up X-Real-IP {http.request.header.X-Real-IP}
 		header_up X-Forwarded-Proto {http.request.header.X-Forwarded-Proto}
-		header_up X-Forwarded-Host {host}
 		flush_interval -1
 	}
 }

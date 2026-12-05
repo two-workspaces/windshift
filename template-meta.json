@@ -3,5 +3,6 @@
   "short_name": "Windshift",
   "description": "Jira alternative: boards, sprints, service desk, wiki, time tracking",
   "category": "Other",
-  "image": "https://raw.githubusercontent.com/two-workspaces/windshift/main/icon.png"
+  "image": "https://raw.githubusercontent.com/two-workspaces/windshift/main/icon.png",
+  "id": "18b319df-7376-4937-aef8-2ee7abc8258d"
 }
