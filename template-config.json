@@ -1,0 +1,148 @@
+{
+ "services": {
+  "5e1d5ed1-c40c-479f-bea7-d042704c47b4": {
+   "icon": "https://raw.githubusercontent.com/two-workspaces/windshift/main/icon.png",
+   "name": "Windshift",
+   "deploy": {
+    "startCommand": null,
+    "healthcheckPath": "/readyz",
+    "restartPolicyType": "ON_FAILURE",
+    "restartPolicyMaxRetries": 10
+   },
+   "source": {
+    "repo": "https://github.com/two-workspaces/windshift",
+    "rootDirectory": null
+   },
+   "variables": {
+    "PORT": {
+     "defaultValue": "8080",
+     "description": "Port Caddy listens on in front of Windshift; the Railway domain points here. Leave it at 8080.",
+     "isOptional": false
+    },
+    "BASE_URL": {
+     "defaultValue": "https://${{RAILWAY_PUBLIC_DOMAIN}}",
+     "description": "Address people open Windshift at, used for links, emails, sign-in origins and passkeys. Set it to your custom domain when you add one.",
+     "isOptional": false
+    },
+    "ADMIN_EMAIL": {
+     "defaultValue": "admin@example.com",
+     "description": "Email of the administrator, created on the first boot. Change it to yours before deploying.",
+     "isOptional": false
+    },
+    "ADMIN_USERNAME": {
+     "defaultValue": "admin",
+     "description": "Username of the administrator, created on the first boot. You can sign in with it or the email.",
+     "isOptional": false
+    },
+    "ADMIN_PASSWORD": {
+     "defaultValue": "${{secret(24, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}",
+     "description": "Password of the administrator, set on the first boot (12 to 72 characters). Generated; read it here to sign in, then change it in your profile.",
+     "isOptional": false
+    },
+    "SSO_SECRET": {
+     "defaultValue": "${{secret(64, \"abcdef0123456789\")}}",
+     "description": "Signs sessions and encrypts stored SSO and integration credentials. Generated; keep it the same for the life of the install.",
+     "isOptional": false
+    },
+    "WINDSHIFT_METRICS_TOKEN": {
+     "defaultValue": "${{secret(40, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}",
+     "description": "Bearer token for the Prometheus /metrics endpoint. Generated; without a token the endpoint would be public.",
+     "isOptional": false
+    },
+    "POSTGRES_HOST": {
+     "defaultValue": "${{Postgres.RAILWAY_PRIVATE_DOMAIN}}",
+     "description": "Postgres over the private network; leave as is.",
+     "isOptional": false
+    },
+    "POSTGRES_PORT": {
+     "defaultValue": "5432",
+     "description": "Postgres port; leave as is.",
+     "isOptional": false
+    },
+    "POSTGRES_USER": {
+     "defaultValue": "${{Postgres.POSTGRES_USER}}",
+     "description": "Postgres user; leave as is.",
+     "isOptional": false
+    },
+    "POSTGRES_PASSWORD": {
+     "defaultValue": "${{Postgres.POSTGRES_PASSWORD}}",
+     "description": "Postgres password; leave as is.",
+     "isOptional": false
+    },
+    "POSTGRES_DB": {
+     "defaultValue": "${{Postgres.POSTGRES_DB}}",
+     "description": "Postgres database; leave as is.",
+     "isOptional": false
+    },
+    "RAILWAY_HEALTHCHECK_TIMEOUT_SEC": {
+     "defaultValue": "600",
+     "description": "The first boot runs the database migrations and creates the administrator before the port opens; this gives it time.",
+     "isOptional": false
+    }
+   },
+   "networking": {
+    "serviceDomains": {
+     "<hasDomain>:8080": {
+      "port": 8080
+     }
+    },
+    "tcpProxies": {}
+   },
+   "volumeMounts": {
+    "e85b5799-d5b6-4850-9529-ef4edfa44fa0": {
+     "mountPath": "/data"
+    }
+   }
+  },
+  "23e93b9a-7cad-473e-8195-6069628ea515": {
+   "icon": "https://devicons.railway.app/i/postgresql.svg",
+   "name": "Postgres",
+   "build": {},
+   "deploy": {
+    "startCommand": null,
+    "healthcheckPath": null,
+    "restartPolicyType": "ON_FAILURE",
+    "restartPolicyMaxRetries": 10
+   },
+   "source": {
+    "image": "ghcr.io/railwayapp-templates/postgres-ssl:18"
+   },
+   "variables": {
+    "POSTGRES_DB": {
+     "defaultValue": "windshift",
+     "description": "Database name",
+     "isOptional": false
+    },
+    "POSTGRES_USER": {
+     "defaultValue": "windshift",
+     "description": "Database user",
+     "isOptional": false
+    },
+    "POSTGRES_PASSWORD": {
+     "defaultValue": "${{secret(32, \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\")}}",
+     "description": "Generated database password",
+     "isOptional": false
+    },
+    "PGDATA": {
+     "defaultValue": "/var/lib/postgresql/data/pgdata",
+     "description": "Data subdirectory, which keeps Postgres happy on Railway volumes",
+     "isOptional": false
+    },
+    "RAILWAY_DEPLOYMENT_DRAINING_SECONDS": {
+     "defaultValue": "60",
+     "description": "Time for Postgres to shut down cleanly on redeploy",
+     "isOptional": false
+    }
+   },
+   "networking": {
+    "serviceDomains": {},
+    "tcpProxies": {}
+   },
+   "volumeMounts": {
+    "5e8ff408-fc69-4d4b-a780-b5ead13b7089": {
+     "mountPath": "/var/lib/postgresql/data"
+    }
+   }
+  }
+ }
+}

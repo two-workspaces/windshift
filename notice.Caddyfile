@@ -1,0 +1,22 @@
+{
+	admin off
+	persist_config off
+	auto_https off
+}
+
+# Served instead of Windshift when it can't start: the page says why and how to fix it.
+# The health paths answer 200, so Railway's healthcheck passes and the service doesn't
+# restart in a loop.
+:{$PORT} {
+	handle /readyz {
+		respond `{"status":"notice","detail":"Windshift is not running; open the service's URL"}` 200
+	}
+	handle /api/* {
+		respond `{"error":"Windshift is not running; open the service's URL to see why"}` 503
+	}
+	handle {
+		root * /tmp/notice
+		rewrite * /index.html
+		file_server
+	}
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Windshift",
+  "short_name": "Windshift",
+  "description": "Jira alternative: boards, sprints, service desk, wiki, time tracking",
+  "category": "Other",
+  "image": "https://raw.githubusercontent.com/two-workspaces/windshift/main/icon.png"
+}
