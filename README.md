@@ -46,7 +46,7 @@ Before deploying, set `ADMIN_EMAIL` to your email. Deploy, wait for the green ch
 - **Real visitor addresses:** Railway's edge adds its own address to `X-Forwarded-For`, which would make every visitor look like the same client to Windshift's login lockout and rate limits (so one stranger's wrong passwords could lock everyone out). A small Caddy in front passes Windshift the visitor's real address instead.
 - **Metrics:** `/metrics` needs `Authorization: Bearer <WINDSHIFT_METRICS_TOKEN>`.
 - **Never crash-looping on a variable:** if `ADMIN_EMAIL` isn't an email address, `ADMIN_PASSWORD` is shorter than 12 characters, `SSO_SECRET` is shorter than 32, `BASE_URL` isn't an address, the volume is missing or Postgres can't be reached, the service shows a page saying what to fix instead of restarting over and over, and the deploy logs say the same.
-- **Memory:** Windshift sizes its caches from `WINDSHIFT_MEMORY_LIMIT_MB`, which the template sets from the service's memory limit.
+- **Memory:** Windshift sizes its caches from `WINDSHIFT_MEMORY_LIMIT_MB`, which the template sets from the service's memory limit. In testing with 2,000 work items and attachments, the Windshift service used about 90 MB idle and under 300 MB under load, and Postgres about 260 MB, so it fits the smallest plans (tested with 0.5 GB and 1 GB limits).
 - **Left out:** the SSH terminal interface and the coding-agent runner (it needs a Docker host). The AI features work with an LLM provider you add in Admin.
 - **Image:** upstream's official `ghcr.io/windshiftapp/windshift:v1.0.0-rc1`, pinned. Its binary is copied into Alpine for the entrypoint, with Caddy alongside.
 
